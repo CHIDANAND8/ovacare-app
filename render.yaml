@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: ovacare-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ML_API_URL
+        value: https://ovacare-ml-api.onrender.com
+      - key: FRONTEND_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+
+  - type: web
+    name: ovacare-ml-api
+    runtime: python
+    rootDir: pcos-ml-api
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: FLASK_ENV
+        value: production
